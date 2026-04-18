@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Urbana Roofing — Trusted Roofing Experts</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --black: #0b0c0e;
+    --dark: #13151a;
+    --card: #1a1d24;
+    --orange: #e86c2f;
+    --orange2: #f58c50;
+    --white: #f4f1ec;
+    --muted: #7a7d85;
+    --border: #2a2d35;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 48px;
+    background: rgba(11,12,14,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 22px; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--white);
+    text-decoration: none;
+  }
+  .logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--orange); color: var(--white);
+    padding: 10px 22px; border-radius: 4px;
+    font-weight: 600; font-size: 13px; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--orange2); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 48px 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0b0c0e 40%, #1a1200 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.3;
+  }
+  .hero-glow {
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, #e86c2f22 0%, transparent 70%);
+  }
+  .hero-content { position: relative; max-width: 780px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--orange)18; border: 1px solid var(--orange)44;
+    padding: 6px 14px; border-radius: 2px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--orange); border-radius: 50%; }
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(52px, 8vw, 96px);
+    line-height: 0.95; letter-spacing: -0.01em;
+    text-transform: uppercase; margin-bottom: 28px;
+  }
+  h1 em { color: var(--orange); font-style: normal; }
+  .hero-sub {
+    font-size: 17px; font-weight: 300; color: #aaaab0;
+    max-width: 480px; margin-bottom: 40px; line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange); color: #fff;
+    padding: 16px 32px; border-radius: 4px;
+    font-weight: 700; font-size: 14px; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange2); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 16px 32px; border-radius: 4px;
+    border: 1px solid var(--border);
+    font-weight: 600; font-size: 14px; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--white); }
+  .hero-stats {
+    position: absolute; bottom: 48px; right: 48px;
+    display: flex; gap: 40px;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 36px; color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--orange); }
+  .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 48px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 48px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500; color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .trust-item .icon { color: var(--orange); font-size: 16px; }
+
+  /* SECTIONS */
+  section { padding: 96px 48px; }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(36px, 5vw, 56px);
+    text-transform: uppercase; line-height: 1;
+    letter-spacing: -0.01em; margin-bottom: 20px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--muted); max-width: 500px;
+    line-height: 1.7; margin-bottom: 56px;
+  }
+
+  /* SERVICES */
+  .services { background: var(--dark); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .service-card {
+    background: var(--card);
+    padding: 36px 32px;
+    transition: background 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--orange);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { background: #1f2230; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    font-size: 32px; margin-bottom: 20px; display: block;
+  }
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 22px; text-transform: uppercase;
+    letter-spacing: 0.03em; margin-bottom: 12px;
+  }
+  .service-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* ABOUT */
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 48px 40px;
+    position: relative;
+  }
+  .about-box::after {
+    content: '';
+    position: absolute; bottom: -12px; right: -12px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--orange)44;
+    border-radius: 4px; z-index: -1;
+  }
+  .about-quote {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px; font-weight: 700; line-height: 1.3;
+    margin-bottom: 20px;
+  }
+  .about-quote em { color: var(--orange); font-style: normal; }
+  .about-sig { font-size: 13px; color: var(--muted); }
+  .about-sig strong { color: var(--white); display: block; font-size: 15px; }
+  .about-text p { font-size: 15px; color: #9a9da8; line-height: 1.8; margin-bottom: 20px; }
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+  .checklist li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; font-weight: 500;
+  }
+  .checklist li::before {
+    content: '✓'; color: var(--orange);
+    font-weight: 700; font-size: 16px; flex-shrink: 0;
+  }
+
+  /* PROCESS */
+  .process { background: var(--dark); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 10%; right: 10%;
+    height: 1px; background: var(--border); z-index: 0;
+  }
+  .process-step { padding: 0 24px; position: relative; z-index: 1; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--black); border: 2px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 20px; color: var(--orange);
+    margin-bottom: 24px;
+  }
+  .process-step h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 18px; text-transform: uppercase;
+    letter-spacing: 0.04em; margin-bottom: 10px;
+  }
+  .process-step p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* TESTIMONIALS */
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .testimonial {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 32px 28px;
+  }
+  .stars { color: var(--orange); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+  .testimonial p { font-size: 14px; color: #9a9da8; line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--orange)33; display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; color: var(--orange);
+  }
+  .reviewer-name { font-weight: 600; font-size: 14px; }
+  .reviewer-loc { font-size: 12px; color: var(--muted); }
+
+  /* CTA */
+  .cta-section {
+    background: var(--orange);
+    padding: 80px 48px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'ROOFING';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 200px; font-weight: 900; color: rgba(0,0,0,0.08);
+    white-space: nowrap; pointer-events: none;
+  }
+  .cta-section h2 { color: #fff; margin-bottom: 16px; }
+  .cta-section p { color: rgba(255,255,255,0.8); font-size: 17px; margin-bottom: 36px; }
+  .btn-white {
+    background: #fff; color: var(--orange);
+    padding: 18px 40px; border-radius: 4px;
+    font-weight: 800; font-size: 15px; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    display: inline-block; transition: all 0.2s;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+  /* CONTACT */
+  .contact { background: var(--dark); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .contact-info h2 { margin-bottom: 24px; }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 28px;
+  }
+  .contact-detail .icon {
+    width: 44px; height: 44px; background: var(--orange)18;
+    border: 1px solid var(--orange)33; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-detail strong { display: block; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .contact-detail span { font-size: 16px; font-weight: 500; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--white); font-family: 'Barlow', sans-serif;
+    font-size: 14px; padding: 12px 16px; border-radius: 4px;
+    outline: none; transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--orange); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    background: var(--orange); color: #fff; border: none;
+    padding: 16px 32px; border-radius: 4px;
+    font-family: 'Barlow', sans-serif; font-weight: 700;
+    font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s; align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--orange2); }
+
+  /* FOOTER */
+  footer {
+    background: #080809;
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 20px; text-transform: uppercase;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--orange); }
+  footer p { font-size: 12px; color: var(--muted); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content { animation: fadeUp 0.8s ease both; }
+  .hero-stats { animation: fadeUp 0.8s 0.3s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 80px; }
+    .hero-stats { position: static; margin-top: 48px; justify-content: flex-start; }
+    section { padding: 64px 24px; }
+    .trust-bar { padding: 16px 24px; gap: 24px; }
+    .about-inner,
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .process-steps::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 64px 24px; }
+    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Urbana<span>Roofing</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Estimate</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Urbana, IL's Trusted Roofers</div>
+    <h1>Built Tough.<br /><em>Done Right.</em><br />Every Time.</h1>
+    <p class="hero-sub">From minor repairs to full replacements, Urbana Roofing delivers expert craftsmanship, honest pricing, and work that lasts decades — not years.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get a Free Estimate</a>
+      <a href="#services" class="btn-secondary">Our Services →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">500<span>+</span></div>
+      <div class="stat-label">Roofs Completed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">15<span>yr</span></div>
+      <div class="stat-label">In Business</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="icon">🛡️</span> Licensed & Insured</div>
+  <div class="trust-item"><span class="icon">⭐</span> 5-Star Rated</div>
+  <div class="trust-item"><span class="icon">📋</span> Free Inspections</div>
+  <div class="trust-item"><span class="icon">⚡</span> Emergency Service Available</div>
+  <div class="trust-item"><span class="icon">🏠</span> Local Urbana Company</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Do</div>
+  <h2>Roofing Solutions<br />For Every Need</h2>
+  <p class="section-sub">Whether you need a quick patch or a complete new roof, our experienced crew handles it all with precision and care.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🏠</span>
+      <h3>Roof Replacement</h3>
+      <p>Full tear-off and replacement using premium shingles and materials. We handle everything from removal to final inspection.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔧</span>
+      <h3>Roof Repairs</h3>
+      <p>Leaks, missing shingles, storm damage — we diagnose and fix issues fast before they turn into costly problems.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🌧️</span>
+      <h3>Gutter Services</h3>
+      <p>Installation, cleaning, and repair of gutters and downspouts to protect your foundation and keep water flowing away.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔍</span>
+      <h3>Roof Inspections</h3>
+      <p>Detailed inspections for peace of mind, home sales, or insurance claims. Written reports provided same day.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">❄️</span>
+      <h3>Storm Damage</h3>
+      <p>Hail, wind, and storm damage repair with full insurance claim assistance. We work directly with your adjuster.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏢</span>
+      <h3>Commercial Roofing</h3>
+      <p>Flat roof systems, TPO, EPDM, and metal roofing for commercial and multi-unit properties across the Urbana area.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-box">
+        <div class="about-quote">"We treat every roof like it's our own home. That's <em>never changed</em> in 15 years."</div>
+        <div class="about-sig">
+          <strong>Mike Callahan</strong>
+          Founder & Master Roofer, Urbana Roofing
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">About Us</div>
+      <h2>Locally Owned,<br />Community Proud</h2>
+      <p>Urbana Roofing has been protecting homes and businesses across Champaign-Urbana since 2009. We're not a franchise or out-of-town contractor — we're your neighbors, and we stand behind every job we do.</p>
+      <p>Our team of certified roofers brings decades of combined experience to every project. We use only top-tier materials backed by manufacturer warranties, and every job comes with our own workmanship guarantee.</p>
+      <ul class="checklist">
+        <li>GAF Certified Master Elite Contractor</li>
+        <li>Fully licensed, bonded & insured in Illinois</li>
+        <li>Manufacturer-backed material warranties</li>
+        <li>10-year workmanship guarantee</li>
+        <li>No subcontractors — our crew, our standards</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-label">How It Works</div>
+  <h2>Simple, Transparent<br />From Start to Finish</h2>
+  <p class="section-sub">No surprises, no upsells. Just honest roofing done the right way.</p>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h3>Free Inspection</h3>
+      <p>We come out, get on the roof, and give you an honest assessment — no pressure, no obligation.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h3>Clear Estimate</h3>
+      <p>You get a detailed written quote with exact costs. We explain everything before any work begins.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h3>Expert Install</h3>
+      <p>Our crew arrives on time, works clean, and completes the job to the highest standard.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h3>Final Walkthrough</h3>
+      <p>We inspect every inch together and don't leave until you're completely satisfied with the result.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="section-label">Reviews</div>
+  <h2>What Urbana<br />Homeowners Say</h2>
+  <p class="section-sub">Don't take our word for it. Here's what real customers have to say.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"After a bad hailstorm, Urbana Roofing came out the next day. They handled my insurance claim and had a brand new roof on within a week. Couldn't be happier."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">JR</div>
+        <div>
+          <div class="reviewer-name">James R.</div>
+          <div class="reviewer-loc">Urbana, IL</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Fair price, showed up on time, cleaned up perfectly. My old roofer never called back — these guys answered on the first ring. Highly recommend to anyone in the area."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">SK</div>
+        <div>
+          <div class="reviewer-name">Sandra K.</div>
+          <div class="reviewer-loc">Champaign, IL</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Used them for a commercial building repair. Professional crew, great communication throughout, and the work was flawless. Will use them again for all our properties."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">DM</div>
+        <div>
+          <div class="reviewer-name">David M.</div>
+          <div class="reviewer-loc">Savoy, IL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Ready For A Roof<br />You Can Count On?</h2>
+  <p>Get your free inspection and estimate — no pressure, no obligation.</p>
+  <a href="#contact" class="btn-white">Schedule Free Estimate</a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-label">Get In Touch</div>
+      <h2>Let's Talk<br />About Your Roof</h2>
+      <p style="color: var(--muted); font-size: 15px; margin-bottom: 40px; line-height: 1.7;">
+        Call us, text us, or fill out the form and we'll get back to you within the hour during business hours.
+      </p>
+      <div class="contact-detail">
+        <div class="icon">📞</div>
+        <div>
+          <strong>Phone</strong>
+          <span>(217) 555-0182</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon">✉️</div>
+        <div>
+          <strong>Email</strong>
+          <span>info@urbanaroofing.com</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon">📍</div>
+        <div>
+          <strong>Service Area</strong>
+          <span>Urbana, Champaign & surrounding areas</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon">🕐</div>
+        <div>
+          <strong>Hours</strong>
+          <span>Mon–Sat: 7am – 6pm · Emergency: 24/7</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="(217) 555-0000" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Roof Replacement</option>
+            <option>Roof Repair</option>
+            <option>Gutter Services</option>
+            <option>Roof Inspection</option>
+            <option>Storm Damage</option>
+            <option>Commercial Roofing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your project..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Urbana<span>Roofing</span></div>
+  <p>© 2025 Urbana Roofing. All rights reserved. · Urbana, IL</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#22c55e';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Fade in sections on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section, .trust-bar, .cta-section').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
